@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Assessment | HeartInsight</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app-page">
+
+<header class="topbar">
+    <a href="/" class="brand">
+        <span class="brand-mark">♥</span>
+        <span>HeartInsight</span>
+    </a>
+    <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/predict" class="active">Patient Assessment</a>
+    </nav>
+</header>
+
+<main class="assessment-page">
+
+    <section class="assessment-heading">
+        <span class="eyebrow">PATIENT ASSESSMENT</span>
+        <h1>Enter Patient Information</h1>
+        <p>
+            Provide the available health measurements below to generate
+            a machine-learning-based heart disease risk assessment.
+        </p>
+    </section>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form action="/predict" method="POST" class="assessment-form">
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="form-section">
+            <div class="form-section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Basic patient details</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" name="age"
+                           min="1" max="120" required
+                           placeholder="e.g. 45">
+                </div>
+
+                <div class="form-field">
+                    <label for="sex">Sex</label>
+                    <select id="sex" name="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDIOVASCULAR MEASUREMENTS -->
+        <section class="form-section">
+            <div class="form-section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>Cardiovascular Measurements</h2>
+                    <p>Enter values from the patient's medical report</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                    <input type="number" id="trestbps" name="trestbps"
+                           min="1" max="300" required
+                           placeholder="e.g. 120">
+                </div>
+
+                <div class="form-field">
+                    <label for="chol">Serum Cholesterol (mg/dl)</label>
+                    <input type="number" id="chol" name="chol"
+                           min="1" max="1000" required
+                           placeholder="e.g. 200">
+                </div>
+
+                <div class="form-field">
+                    <label for="thalach">Maximum Heart Rate Achieved</label>
+                    <input type="number" id="thalach" name="thalach"
+                           min="1" max="300" required
+                           placeholder="e.g. 150">
+                </div>
+
+                <div class="form-field">
+                    <label for="oldpeak">ST Depression (Oldpeak)</label>
+                    <input type="number" id="oldpeak" name="oldpeak"
+                           step="0.1" min="-10" max="20" required
+                           placeholder="e.g. 1.0">
+                </div>
+            </div>
+        </section>
+
+        <!-- CLINICAL INDICATORS -->
+        <section class="form-section">
+            <div class="form-section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h2>Clinical Indicators</h2>
+                    <p>Select the findings recorded in the medical report</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="cp">Chest Pain Type</label>
+                    <select id="cp" name="cp" required>
+                        <option value="">Select chest pain type</option>
+                        <option value="1">Typical Angina</option>
+                        <option value="2">Atypical Angina</option>
+                        <option value="3">Non-Anginal Pain</option>
+                        <option value="4">Asymptomatic</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="fbs">Fasting Blood Sugar Above 120 mg/dl?</label>
+                    <select id="fbs" name="fbs" required>
+                        <option value="">Select an option</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="restecg">Resting ECG Result</label>
+                    <select id="restecg" name="restecg" required>
+                        <option value="">Select ECG result</option>
+                        <option value="0">Normal</option>
+                        <option value="1">ST-T Wave Abnormality</option>
+                        <option value="2">Left Ventricular Hypertrophy</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="exang">Exercise-Induced Angina</label>
+                    <select id="exang" name="exang" required>
+                        <option value="">Select an option</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="slope">ST Segment Slope</label>
+                    <select id="slope" name="slope" required>
+                        <option value="">Select ST segment slope</option>
+                        <option value="0">Upsloping</option>
+                        <option value="1">Flat</option>
+                        <option value="2">Downsloping</option>
+                        <option value="3">Other / Unclassified</option>
+                    </select>
+                    <small>
+                        The fourth option is a temporary label for the
+                        additional encoded value in the processed dataset.
+                    </small>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="form-disclaimer">
+            <strong>Important:</strong> This tool is an experimental research
+            prototype. Its output is not a medical diagnosis and should not
+            replace professional medical advice.
+        </div>
+
+        <div class="form-actions">
+            <a href="/" class="back-link">Back to Home</a>
+            <button type="submit" class="predict-button">
+                Generate Risk Assessment →
+            </button>
+        </div>
+
+    </form>
+</main>
+
+<footer class="site-footer">
+    HeartInsight · Explainable Machine Learning-Based Risk Assessment
+</footer>
+<script src="{{ url_for('static', filename='js/auto-hide-nav.js') }}"></script>
+</body>
+</html>

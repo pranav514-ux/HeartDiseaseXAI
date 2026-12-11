@@ -1,0 +1,4 @@
+Model,CV Accuracy Mean,CV F1 Mean,CV ROC-AUC Mean,Test Accuracy,Test Precision,Test Recall,Test F1,Test ROC-AUC
+SVM,0.8583,0.8754,0.9162,0.8859,0.8584,0.951,0.9023,0.9138
+Extra Trees,0.857,0.8732,0.9226,0.8967,0.8879,0.9314,0.9091,0.9425
+Logistic Regression,0.8352,0.8501,0.9092,0.8804,0.8774,0.9118,0.8942,0.9011

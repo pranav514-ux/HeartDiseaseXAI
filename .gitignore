@@ -1,0 +1,53 @@
+
+# Python virtual environments
+.venv/
+.venv_test/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Old application backups
+app_backup_*/
+
+# Old experimental models
+models/*
+!models/final_ensemble/
+!models/final_ensemble/**
+
+# Temporary result listings
+results_file_list.txt
+
+# SHAP preview and backup images
+results/xai/shap/*preview*
+results/xai/shap/*backup*

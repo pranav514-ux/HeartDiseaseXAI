@@ -1,0 +1,2 @@
+model,dataset,samples_tested,counterfactuals_found,counterfactuals_not_found,success_rate_percent
+SVM RBF C=1,Dataset 1 - 11 features,30,20,10,66.67

@@ -1,0 +1,2 @@
+sample_index,original_prediction,original_probability_class1,counterfactual_found,note
+369,1,0.9607,False,No one-feature counterfactual found in the searched training values.

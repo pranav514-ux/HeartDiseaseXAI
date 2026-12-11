@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment | HeartDiseaseXAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .risk-dashboard {
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(290px, 0.9fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .risk-main-column,
+        .risk-sidebar {
+            min-width: 0;
+        }
+
+        .risk-sidebar {
+            position: sticky;
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .risk-page-heading {
+            margin-bottom: 25px;
+        }
+
+        .risk-page-heading h1 {
+            font-size: 30px;
+            color: #102d46;
+            margin-bottom: 8px;
+        }
+
+        .risk-page-heading p,
+        .section-description {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .risk-panel {
+            background: #fff;
+            border: 1px solid #e5eaf0;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(16, 45, 70, 0.04);
+        }
+
+        .risk-panel h2 {
+            color: #102d46;
+            font-size: 20px;
+            margin: 0 0 8px;
+        }
+
+        .risk-panel h3 {
+            color: #102d46;
+            font-size: 16px;
+        }
+
+        .risk-panel p {
+            color: #64748b;
+            line-height: 1.65;
+        }
+
+        .sidebar-risk-card {
+            background: #102d46;
+            color: white;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .sidebar-risk-card h2,
+        .sidebar-risk-card p {
+            color: white;
+        }
+
+        .risk-status-label {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255,255,255,.15);
+            margin-bottom: 15px;
+        }
+
+        .risk-probability {
+            font-size: 38px;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .risk-meter {
+            height: 10px;
+            background: rgba(255,255,255,.2);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 18px 0 8px;
+        }
+
+        .risk-meter-fill {
+            height: 100%;
+            background: #20c5b2;
+            border-radius: 20px;
+        }
+
+        .risk-meter-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #d7e3ed;
+        }
+
+        .risk-small-note {
+            font-size: 12px;
+            color: #d7e3ed !important;
+            margin-top: 15px;
+        }
+
+        .factor-card {
+            border: 1px solid #e5eaf0;
+            border-radius: 12px;
+            padding: 17px;
+            margin-top: 14px;
+            background: #fff;
+        }
+
+        .factor-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .factor-name {
+            color: #102d46;
+            font-weight: 700;
+        }
+
+        .factor-value {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .factor-contribution {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .factor-contribution.up {
+            color: #dc5757;
+        }
+
+        .factor-contribution.down {
+            color: #0c9b83;
+        }
+
+        .factor-track {
+            height: 7px;
+            background: #edf1f5;
+            border-radius: 20px;
+            margin: 13px 0;
+            overflow: hidden;
+        }
+
+        .factor-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .factor-fill.up {
+            background: #e47777;
+        }
+
+        .factor-fill.down {
+            background: #20ad98;
+        }
+
+        .factor-explanation {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .model-count-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .model-count {
+            background: #f4f7fa;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .model-count strong {
+            display: block;
+            font-size: 25px;
+            color: #102d46;
+        }
+
+        .model-count span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .patient-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .patient-item {
+            background: #f4f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .patient-item span {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .patient-item strong {
+            color: #102d46;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .assessment-summary {
+            background: #eff8f7;
+            border-left: 4px solid #12a89d;
+            padding: 16px;
+            border-radius: 8px;
+            color: #34545a;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .assessment-note {
+            background: #fff8e9;
+            border: 1px solid #f3dfb6;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 13px;
+            color: #765c2b;
+            line-height: 1.7;
+        }
+
+        .risk-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .risk-navigation a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .risk-nav-primary {
+            background: #12a89d;
+            color: white;
+        }
+
+        .risk-nav-secondary {
+            background: #edf3f7;
+            color: #102d46;
+        }
+
+        .empty-factor {
+            background: #f4f7fa;
+            padding: 15px;
+            border-radius: 10px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .risk-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .risk-dashboard {
+                padding: 0 4%;
+            }
+
+            .risk-panel {
+                padding: 18px;
+            }
+
+            .patient-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .risk-page-heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="brand">HeartDiseaseXAI</a>
+
+        <nav class="main-nav">
+            <a href="/">Home</a>
+            <a href="/predict">New Prediction</a>
+            <a href="/prediction">Prediction</a>
+            <a href="/risk-assessment">Risk Assessment</a>
+            <a href="/explainability">Explainability</a>
+        </nav>
+    </div>
+</header>
+
+<main class="risk-dashboard">
+
+    <!-- LEFT COLUMN -->
+    <section class="risk-main-column">
+
+        <div class="risk-page-heading">
+            <h1>Risk Assessment</h1>
+            <p>
+                Understand how the machine learning model arrived at its
+                prediction and which patient features influenced the result.
+            </p>
+        </div>
+
+        <!-- OVERALL EXPLANATION -->
+        <div class="risk-panel">
+            <h2>Why was this assessment given?</h2>
+
+            <p>
+                The system combines the probability estimates from four
+                machine learning models. The average probability is compared
+                with the decision threshold of 50% to determine the predicted
+                class.
+            </p>
+
+            <div class="assessment-summary">
+                {{ summary }}
+            </div>
+        </div>
+
+        <!-- INCREASING FACTORS -->
+        <div class="risk-panel">
+            <h2>Factors Increasing the Model's Prediction</h2>
+
+            <p class="section-description">
+                These features pushed the model's predicted probability
+                towards the positive class for this patient.
+            </p>
+
+            {% if increasing_factors %}
+                {% for factor in increasing_factors %}
+                    <div class="factor-card">
+                        <div class="factor-top">
+                            <div>
+                                <div class="factor-name">
+    {{ factor.feature_name or factor.display_name or factor.feature }}
+    — {{ factor.patient_value }}
+</div>
+
+                              
+                            </div>
+
+                            <div class="factor-contribution up">
+                                +{{ "%.2f"|format(factor.contribution|float) }} pp
+                            </div>
+                        </div>
+
+                        <div class="factor-track">
+                            <div class="factor-fill up"
+                                 style="width: {{ factor.width }}%;">
+                            </div>
+                        </div>
+
+                        <p class="factor-explanation">
+                            {{ factor.explanation }}
+                        </p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-factor">
+                    No increasing factors were identified in the displayed
+                    SHAP results.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- DECREASING FACTORS -->
+        <div class="risk-panel">
+            <h2>Factors Decreasing the Model's Prediction</h2>
+
+            <p class="section-description">
+                These features pushed the model's predicted probability
+                towards the negative class for this patient.
+            </p>
+
+            {% if decreasing_factors %}
+                {% for factor in decreasing_factors %}
+                    <div class="factor-card">
+                        <div class="factor-top">
+                            <div>
+                                <div class="factor-name">
+    {{ factor.feature_name or factor.display_name or factor.feature }}
+    — {{ factor.patient_value }}
+</div>
+
+                              
+                            </div>
+
+                            <div class="factor-contribution down">
+                                {{ "%.2f"|format(factor.contribution|float) }} pp
+                            </div>
+                        </div>
+
+                        <div class="factor-track">
+                            <div class="factor-fill down"
+                                 style="width: {{ factor.width }}%;">
+                            </div>
+                        </div>
+
+                        <p class="factor-explanation">
+                            {{ factor.explanation }}
+                        </p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-factor">
+                    No decreasing factors were identified in the displayed
+                    SHAP results.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- SHAP EXPLANATION -->
+        <div class="risk-panel">
+            <h2>How to Understand These Factors</h2>
+
+            <p>
+                The factor contributions are generated using SHAP
+                (SHapley Additive exPlanations). They show how individual
+                input features influenced the model's prediction relative
+                to its baseline output.
+            </p>
+
+            <p>
+                A positive contribution moves the prediction towards the
+                positive class, while a negative contribution moves it
+                towards the negative class.
+            </p>
+
+            <p>
+                Contributions are displayed in percentage points (pp).
+                They describe the model's behavior, not the amount of
+                medical risk caused by a feature.
+            </p>
+
+            <a href="/explainability" class="risk-nav-primary"
+               style="display:inline-block; text-decoration:none;
+                      padding:12px 17px; border-radius:9px;">
+                Explore Explainability Dashboard
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="risk-sidebar">
+
+        <!-- RISK RESULT -->
+        <div class="sidebar-risk-card">
+            <span class="risk-status-label">
+                Overall Model Assessment
+            </span>
+
+            <h2>{{ assessment }}</h2>
+
+            <div class="risk-probability">
+                {{ "%.2f"|format(result.probability|float) }}%
+            </div>
+
+            <p>Predicted probability of the positive class</p>
+
+            <div class="risk-meter">
+                <div class="risk-meter-fill"
+                     style="width: {{ result.probability }}%;">
+                </div>
+            </div>
+
+            <div class="risk-meter-labels">
+                <span>0%</span>
+                <span>50% threshold</span>
+                <span>100%</span>
+            </div>
+
+            <p class="risk-small-note">
+                The model uses a 50% decision threshold. This is an
+                experimental model output, not a clinically validated
+                risk score.
+            </p>
+        </div>
+
+
+        <!-- MODEL AGREEMENT -->
+        <div class="risk-panel">
+            <h2>Model Agreement</h2>
+
+            <p class="section-description">
+                How many individual models predicted each class?
+            </p>
+
+            <div class="model-count-grid">
+                <div class="model-count">
+                    <strong>{{ higher_count }}</strong>
+                    <span>Positive class votes</span>
+                </div>
+
+                <div class="model-count">
+                    <strong>{{ lower_count }}</strong>
+                    <span>Negative class votes</span>
+                </div>
+            </div>
+
+            <p>{{ model_agreement }}</p>
+
+            <p class="section-description">
+                The final prediction is based on the average probability
+                from the four models, not simply the number of votes.
+            </p>
+        </div>
+
+
+        <!-- PATIENT DETAILS -->
+        <div class="risk-panel">
+            <h2>Patient Summary</h2>
+
+            <p class="section-description">
+                Input values used to generate this prediction.
+            </p>
+
+            <div class="patient-grid">
+
+                <div class="patient-item">
+                    <span>Age</span>
+                    <strong>{{ result.patient.age }}</strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Sex</span>
+                    <strong>
+                        {% if result.patient.sex|int == 1 %}
+                            Male
+                        {% else %}
+                            Female
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Chest Pain</span>
+                    <strong>
+                        {% set cp = result.patient.cp|int %}
+                        {% if cp == 1 %}Typical Angina
+                        {% elif cp == 2 %}Atypical Angina
+                        {% elif cp == 3 %}Non-Anginal Pain
+                        {% elif cp == 4 %}Asymptomatic
+                        {% else %}{{ result.patient.cp }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Blood Pressure</span>
+                    <strong>{{ result.patient.trestbps }}</strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Cholesterol</span>
+                    <strong>{{ result.patient.chol }}</strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Maximum Heart Rate</span>
+                    <strong>{{ result.patient.thalach }}</strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Exercise Angina</span>
+                    <strong>
+                        {% if result.patient.exang|int == 1 %}
+                            Yes
+                        {% else %}
+                            No
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>ST Depression</span>
+                    <strong>{{ result.patient.oldpeak }}</strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Fasting Blood Sugar</span>
+                    <strong>
+                        {% if result.patient.fbs|int == 1 %}
+                            Yes
+                        {% else %}
+                            No
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>Resting ECG</span>
+                    <strong>
+                        {% set ecg = result.patient.restecg|int %}
+                        {% if ecg == 0 %}Normal
+                        {% elif ecg == 1 %}ST-T Wave Abnormality
+                        {% elif ecg == 2 %}Left Ventricular Hypertrophy
+                        {% else %}{{ result.patient.restecg }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="patient-item">
+                    <span>ST Segment Slope</span>
+                    <strong>
+                        {% set slope = result.patient.slope|int %}
+                        {% if slope == 0 %}Upsloping
+                        {% elif slope == 1 %}Flat
+                        {% elif slope == 2 %}Downsloping
+                        {% else %}Other / Unclassified
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <div class="risk-panel">
+            <h2>Continue Exploring</h2>
+
+            <div class="risk-navigation">
+                <a href="/prediction" class="risk-nav-primary">
+                    Back to Prediction
+                </a>
+
+                <a href="/explainability" class="risk-nav-secondary">
+                    Explainability Dashboard
+                </a>
+
+                <a href="/predict" class="risk-nav-secondary">
+                    New Prediction
+                </a>
+            </div>
+        </div>
+
+
+        <!-- DISCLAIMER -->
+        <div class="assessment-note">
+            <strong>Important:</strong> This application is an academic
+            machine learning project. Its output is experimental and is
+            not a medical diagnosis or a clinically validated assessment.
+            It should not be used to make healthcare decisions.
+        </div>
+
+    </aside>
+
+</main>
+
+<footer class="site-footer">
+    <p>HeartDiseaseXAI | Explainable Machine Learning-Based Risk Assessment</p>
+</footer>
+<script src="{{ url_for('static', filename='js/auto-hide-nav.js') }}"></script>
+</body>
+</html>

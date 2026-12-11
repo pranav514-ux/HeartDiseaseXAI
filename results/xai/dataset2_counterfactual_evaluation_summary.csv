@@ -1,0 +1,2 @@
+model,dataset,samples_tested,counterfactuals_found,counterfactuals_not_found,success_rate_percent
+Logistic Regression C=0.1,Dataset 2 - 13 features,30,21,9,70.0

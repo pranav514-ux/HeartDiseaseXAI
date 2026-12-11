@@ -1,0 +1,31 @@
+{
+    "name": "Final Four-Model Soft Voting Ensemble",
+    "dataset": "Dataset 1",
+    "features": [
+        "age",
+        "sex",
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope"
+    ],
+    "models": [
+        "Random Forest",
+        "SVM",
+        "XGBoost",
+        "Naive Bayes"
+    ],
+    "voting": "soft",
+    "metrics": {
+        "accuracy": 0.913,
+        "precision": 0.8909,
+        "recall": 0.9608,
+        "f1_score": 0.9245,
+        "reconstructed_roc_auc": 0.9366
+    }
+}

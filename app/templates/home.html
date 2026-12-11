@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartInsight | Heart Disease Risk Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* HOMEPAGE ONLY */
+        .home-page {
+            overflow-x: hidden;
+        }
+
+        .home-page .hero-home {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            padding: 65px 7%;
+            min-height: 430px;
+            background: linear-gradient(115deg, #f4f8fc, #e8f3f8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            padding: 8px 17px;
+            border: 1px solid #12a89d;
+            border-radius: 30px;
+            background: rgba(18, 168, 157, 0.09);
+            color: #0e8f86;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .hero-copy h1 {
+            color: #102d46;
+            font-size: clamp(38px, 5vw, 66px);
+            line-height: 1.08;
+            letter-spacing: -1.8px;
+            margin: 0 0 20px;
+            font-weight: 800;
+        }
+
+        .hero-copy h1 span {
+            color: #12a89d;
+            display: block;
+        }
+
+        .hero-copy p {
+            color: #43566b;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 570px;
+            margin: 0 0 27px;
+        }
+
+        .home-start-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 28px;
+            min-height: 52px;
+            background: #12a89d;
+            color: #ffffff !important;
+            border: 1px solid #12a89d;
+            border-radius: 10px;
+            text-decoration: none !important;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(18, 168, 157, 0.2);
+        }
+
+        .home-start-button:hover {
+            background: #0e8f86;
+            border-color: #0e8f86;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(18, 168, 157, 0.27);
+        }
+
+        /* MEDICAL HEART VISUAL */
+        .hero-art {
+            min-height: 340px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 48% 0 0 48%;
+            background:
+                radial-gradient(circle at 52% 48%,
+                    #17617a 0%,
+                    #103d59 48%,
+                    #102d46 100%);
+            overflow: hidden;
+        }
+
+        .hero-art::before,
+        .hero-art::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(83, 218, 220, 0.12);
+            border-radius: 50%;
+        }
+
+        .hero-art::before {
+            width: 340px;
+            height: 340px;
+        }
+
+        .hero-art::after {
+            width: 430px;
+            height: 430px;
+        }
+
+        .heart-glow {
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: rgba(18, 168, 157, 0.25);
+            filter: blur(55px);
+        }
+
+        .medical-heart {
+            width: min(290px, 68%);
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.3));
+            animation: heartFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        .ecg-line {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            opacity: 0.75;
+        }
+
+        .hero-plus {
+            position: absolute;
+            color: rgba(18, 168, 157, 0.22);
+            font-size: 55px;
+            font-weight: 300;
+        }
+
+        .hero-plus.one {
+            top: 35px;
+            left: 20%;
+        }
+
+        .hero-plus.two {
+            bottom: 35px;
+            right: 15%;
+        }
+
+        /* FEATURE CARDS */
+        .home-page .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding: 25px 5% 30px;
+            background: #f1f6fb;
+        }
+
+        .home-page .feature-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 23px;
+            background: #ffffff;
+            border: 1px solid #e1eaf2;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px rgba(16, 45, 70, 0.05);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .home-page .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(16, 45, 70, 0.1);
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #12a89d;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .feature-card h3 {
+            color: #102d46;
+            font-size: 18px;
+            margin: 0 0 5px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* HOW IT WORKS */
+        .home-page .how-section {
+            padding: 55px 5% 65px;
+            background: #ffffff;
+        }
+
+        .how-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .how-eyebrow {
+            color: #12a89d;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .how-heading h2 {
+            color: #102d46;
+            font-size: clamp(25px, 3vw, 36px);
+            margin: 0;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 25px 20px;
+            min-height: 130px;
+            background: #f8fafc;
+            border: 1px solid #e1eaf2;
+            border-radius: 15px;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(16, 45, 70, 0.08);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #12a89d;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .step-content h3 {
+            color: #102d46;
+            font-size: 18px;
+            margin: 5px 0 8px;
+        }
+
+        .step-content p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .home-page .hero-home {
+                grid-template-columns: 1fr;
+                padding: 45px 6%;
+            }
+
+            .hero-art {
+                min-height: 300px;
+                border-radius: 25px;
+            }
+
+            .home-page .feature-strip {
+                grid-template-columns: 1fr;
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero-copy h1 {
+                font-size: 39px;
+            }
+
+            .hero-copy p {
+                font-size: 16px;
+            }
+
+            .home-start-button {
+                width: 100%;
+            }
+
+            .hero-art {
+                min-height: 250px;
+            }
+
+            .medical-heart {
+                width: 220px;
+            }
+
+            .home-page .how-section {
+                padding: 40px 6%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .medical-heart {
+                animation: none;
+            }
+
+            .home-page * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+
+<header class="topbar">
+    <a class="brand" href="/">
+        <span class="brand-mark">♥</span> HeartInsight
+    </a>
+
+    <nav class="main-nav">
+        <a class="active" href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/explainability">Explainability</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<main>
+
+<section class="hero-home">
+
+    <div class="hero-copy">
+
+        <div class="hero-eyebrow">
+            EXPLAINABLE AI · HEART HEALTH
+        </div>
+
+        <h1>
+            Heart Disease
+            <span>Risk Assessment</span>
+        </h1>
+
+        <p>
+            Leverage machine learning to understand heart health risk
+            with clear and understandable explanations.
+        </p>
+
+        <a href="/predict" class="home-start-button">
+            Start Prediction <span>→</span>
+        </a>
+
+    </div>
+
+
+    <!-- MEDICAL HEART ILLUSTRATION -->
+    <div class="hero-art">
+
+        <div class="heart-glow"></div>
+
+        <span class="hero-plus one">+</span>
+        <span class="hero-plus two">+</span>
+
+        <svg class="ecg-line"
+             viewBox="0 0 700 120"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+            <polyline
+                points="0,60 100,60 125,60 145,45 160,80
+                        180,10 198,105 220,60 300,60
+                        325,60 345,45 360,80 380,15
+                        398,100 420,60 700,60"
+                fill="none"
+                stroke="#53d8d5"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="medical-heart"
+             viewBox="0 0 300 320"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Stylized anatomical heart illustration">
+
+            <defs>
+                <linearGradient id="heartBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff9b9b"/>
+                    <stop offset="45%" stop-color="#e94e65"/>
+                    <stop offset="100%" stop-color="#8d173e"/>
+                </linearGradient>
+
+                <linearGradient id="vessel" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffb0b6"/>
+                    <stop offset="100%" stop-color="#d83b60"/>
+                </linearGradient>
+
+                <linearGradient id="blueVessel" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#8ce9f4"/>
+                    <stop offset="100%" stop-color="#2788bb"/>
+                </linearGradient>
+
+                <filter id="heartShadow">
+                    <feGaussianBlur stdDeviation="5"/>
+                </filter>
+            </defs>
+
+            <!-- Soft shadow -->
+            <path d="M150 285
+                     C120 255 45 195 48 125
+                     C50 80 95 57 130 83
+                     C145 94 150 108 153 118
+                     C170 70 225 65 251 102
+                     C285 151 225 238 150 285Z"
+                  fill="#081f36"
+                  opacity=".35"
+                  filter="url(#heartShadow)"
+                  transform="translate(5 8)"/>
+
+            <!-- Main heart -->
+            <path d="M150 282
+                     C115 248 48 198 47 132
+                     C46 91 76 65 111 73
+                     C132 77 145 94 153 113
+                     C169 76 210 62 242 91
+                     C292 136 245 220 150 282Z"
+                  fill="url(#heartBody)"
+                  stroke="#ffb0b8"
+                  stroke-width="3"/>
+
+            <!-- Upper heart chambers -->
+            <path d="M78 125
+                     C82 93 112 84 135 110
+                     C147 126 146 147 134 161
+                     C115 170 88 158 78 125Z"
+                  fill="#ffb0b6"
+                  opacity=".65"/>
+
+            <path d="M164 116
+                     C185 79 226 85 237 117
+                     C246 146 222 166 188 163
+                     C168 153 155 136 164 116Z"
+                  fill="#b92750"
+                  opacity=".7"/>
+
+            <!-- Main artery -->
+            <path d="M146 111
+                     C130 75 130 39 145 19
+                     C153 7 170 12 171 26
+                     L170 89
+                     C168 105 163 116 158 128Z"
+                  fill="url(#vessel)"
+                  stroke="#ffb5bd"
+                  stroke-width="3"/>
+
+            <!-- Aorta -->
+            <path d="M163 54
+                     C162 20 183 7 202 14
+                     C219 20 218 42 209 53
+                     L194 73"
+                  fill="none"
+                  stroke="#f47d91"
+                  stroke-width="17"
+                  stroke-linecap="round"/>
+
+            <!-- Blue vessel -->
+            <path d="M132 105
+                     C105 71 94 44 103 24
+                     C111 7 129 13 133 30
+                     L147 91"
+                  fill="none"
+                  stroke="url(#blueVessel)"
+                  stroke-width="18"
+                  stroke-linecap="round"/>
+
+            <!-- Side vessel -->
+            <path d="M175 83
+                     C211 57 241 57 253 75
+                     C262 89 246 103 232 100
+                     L185 117"
+                  fill="none"
+                  stroke="url(#vessel)"
+                  stroke-width="15"
+                  stroke-linecap="round"/>
+
+            <!-- Heart surface details -->
+            <path d="M145 130 C125 158 123 190 145 225"
+                  fill="none"
+                  stroke="#ffbdc2"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  opacity=".7"/>
+
+            <path d="M177 129 C193 157 190 188 174 218"
+                  fill="none"
+                  stroke="#8e163c"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  opacity=".8"/>
+
+            <path d="M113 163 C132 179 137 202 132 222"
+                  fill="none"
+                  stroke="#ffb4bb"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity=".6"/>
+
+            <path d="M205 151 C193 181 201 201 215 211"
+                  fill="none"
+                  stroke="#ff9eaa"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity=".6"/>
+
+            <path d="M151 220 C155 242 153 259 150 276"
+                  fill="none"
+                  stroke="#f8a0ac"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity=".7"/>
+
+        </svg>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE STRIP -->
+<section class="feature-strip">
+
+    <div class="feature-card">
+        <div class="feature-icon">✓</div>
+        <div>
+            <h3>Ensemble Prediction</h3>
+            <p>Four trained ML models</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">⌕</div>
+        <div>
+            <h3>Explainable AI</h3>
+            <p>SHAP and PFI explanations</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">♡</div>
+        <div>
+            <h3>Patient-Friendly</h3>
+            <p>Understandable insights</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="about">
+
+    <div class="how-heading">
+
+        <div class="how-eyebrow">
+            — HOW IT WORKS —
+        </div>
+
+        <h2>From Patient Information to AI Insights</h2>
+
+    </div>
+
+
+    <div class="steps-container">
+
+        <div class="step-card">
+
+            <div class="step-number">01</div>
+
+            <div class="step-content">
+                <h3>Enter Information</h3>
+                <p>
+                    Provide the patient's recorded measurements
+                    and clinical details.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">02</div>
+
+            <div class="step-content">
+                <h3>Generate Prediction</h3>
+                <p>
+                    Four trained machine-learning models
+                    contribute to the ensemble result.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">03</div>
+
+            <div class="step-content">
+                <h3>Explore Explanations</h3>
+                <p>
+                    Understand the prediction through SHAP
+                    and counterfactual explanations.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="footer-brand">
+        <span class="brand-mark">♥</span>
+        <strong>HeartInsight</strong>
+    </div>
+
+    <div class="footer-disclaimer">
+        HeartInsight is an academic research prototype,
+        not a medical diagnostic tool.
+    </div>
+
+    <nav class="footer-nav">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/explainability">Explainability</a>
+        <a href="#about">About</a>
+    </nav>
+
+</footer>
+<script src="{{ url_for('static', filename='js/auto-hide-nav.js') }}"></script>
+</body>
+</html>

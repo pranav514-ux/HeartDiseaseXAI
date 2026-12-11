@@ -1,0 +1,12 @@
+feature,mean_absolute_shap
+slope,1.0389774
+cp,0.5991201
+chol,0.298848
+exang,0.23749596
+thalach,0.21794358
+oldpeak,0.19975773
+sex,0.18419322
+fbs,0.12911978
+age,0.12567426
+trestbps,0.08148443
+restecg,0.05706569

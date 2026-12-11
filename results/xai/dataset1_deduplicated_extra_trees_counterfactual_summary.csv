@@ -1,0 +1,2 @@
+model,dataset,samples_tested,counterfactuals_found,counterfactuals_not_found,success_rate_percent
+Extra Trees,Dataset 1 deduplicated - 11 features,30,23,7,76.67

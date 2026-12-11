@@ -1,0 +1,7 @@
+result_name,rows,columns,status
+dataset1_svm_pfi,11,5,Loaded
+dataset1_extra_trees_pfi,11,3,Loaded
+dataset1_svm_counterfactuals,30,10,Loaded
+dataset1_extra_trees_counterfactuals,30,10,Loaded
+dataset2_lr_pfi,13,5,Loaded
+dataset2_counterfactuals,30,10,Loaded

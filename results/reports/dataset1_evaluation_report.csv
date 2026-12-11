@@ -1,0 +1,5 @@
+section,result,interpretation
+Model comparison,3 models compared,Deduplicated Dataset 1
+Counterfactual evaluation,23/30 found,Multi-sample counterfactual evaluation
+Counterfactual range check,23/23 within observed ranges,"Range validity only, not clinical validity"
+Permutation importance,11 features evaluated,Feature importance for Extra Trees

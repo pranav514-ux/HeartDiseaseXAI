@@ -1,0 +1,24 @@
+feature,counterfactual_value,observed_min,observed_max,within_observed_range
+chest pain type,4.0,1.0,4.0,True
+cholesterol,113.0,0.0,603.0,True
+ST slope,2.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+max heart rate,110.0,60.0,202.0,True
+ST slope,2.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+oldpeak,1.1,-2.6,6.2,True
+ST slope,1.0,0.0,3.0,True
+cholesterol,180.0,0.0,603.0,True
+chest pain type,3.0,1.0,4.0,True
+oldpeak,0.4,-2.6,6.2,True
+cholesterol,117.0,0.0,603.0,True
+ST slope,1.0,0.0,3.0,True
+ST slope,1.0,0.0,3.0,True
+ST slope,2.0,0.0,3.0,True
+resting bp s,140.0,0.0,200.0,True
+max heart rate,153.0,60.0,202.0,True
+chest pain type,3.0,1.0,4.0,True
+ST slope,1.0,0.0,3.0,True
