@@ -316,10 +316,17 @@
                 </div>
 
                 <div class="detail-row">
-                    <span>ST Segment Slope</span>
-                    <strong>{{ result.patient.slope }}</strong>
-                </div>
-
+    <span>ST Segment Slope</span>
+    <strong>
+        {% set slope_labels = {
+            0: "Upsloping",
+            1: "Flat",
+            2: "Downsloping",
+            3: "Other / Unclassified"
+        } %}
+        {{ slope_labels.get(result.patient.slope|int, "Unknown") }}
+    </strong>
+</div>
             </div>
 
         </div>

@@ -51,3 +51,10 @@ results_file_list.txt
 # SHAP preview and backup images
 results/xai/shap/*preview*
 results/xai/shap/*backup*
+.vercel
+
+# Deployment backup virtual environments
+.venv*/
+results/xai/shap/*backup*
+
+results/xai/shap/*backup*

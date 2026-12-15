@@ -2,7 +2,6 @@
 from pathlib import Path
 
 import numpy as np
-import shap
 import joblib
 import pandas as pd
 import xgboost as xgb
@@ -77,12 +76,17 @@ def ensemble_probability_for_shap(data):
     return np.mean(model_probabilities, axis=0)
 
 
-SHAP_EXPLAINER = shap.PermutationExplainer(
-    ensemble_probability_for_shap,
-    SHAP_BACKGROUND,
-    feature_names=FEATURES,
-    seed=42
-)
+try:
+    import shap
+
+    SHAP_EXPLAINER = shap.PermutationExplainer(
+        ensemble_probability_for_shap,
+        SHAP_BACKGROUND,
+        feature_names=FEATURES,
+        seed=42
+    )
+except ImportError:
+    SHAP_EXPLAINER = None
 
 
 # =========================================================
@@ -292,21 +296,39 @@ def predict():
                 ensemble_prediction
             )
 
-            # Patient-specific ensemble SHAP
-            shap_explanation = SHAP_EXPLAINER(
-                input_df,
-                max_evals=69
-            )
+            # Patient-specific ensemble SHAP when SHAP is available
+            if SHAP_EXPLAINER is not None:
+                shap_explanation = SHAP_EXPLAINER(
+                    input_df,
+                    max_evals=69
+                )
 
-            shap_values = np.array(
-                shap_explanation.values
-            ).reshape(-1)
+                shap_values = np.array(
+                    shap_explanation.values
+                ).reshape(-1)
 
-            base_value = float(
-                np.array(
-                    shap_explanation.base_values
-                ).reshape(-1)[0]
-            )
+                base_value = float(
+                    np.array(
+                        shap_explanation.base_values
+                    ).reshape(-1)[0]
+                )
+            else:
+                base_value = float(
+                    ensemble_probability_for_shap(SHAP_BACKGROUND)
+                    .mean()
+                )
+                baseline = input_df.copy()
+                shap_values = []
+
+                for feature in FEATURES:
+                    perturbed = baseline.copy()
+                    perturbed[feature] = SHAP_BACKGROUND[feature].mean()
+                    perturbed_probability = float(
+                        ensemble_probability_for_shap(perturbed)[0]
+                    )
+                    shap_values.append(
+                        perturbed_probability - ensemble_probability
+                    )
 
             shap_features = []
 
@@ -381,6 +403,8 @@ def predict():
 
         except Exception as exc:
 
+            import traceback
+            traceback.print_exc()
             error = f"Prediction error: {exc}"
 
     return render_template(
