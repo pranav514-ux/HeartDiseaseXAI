@@ -6,3 +6,4 @@ scikit-learn==1.6.1
 scipy==1.18.1
 xgboost==3.4.1
 shap==0.52.0
+gunicorn==23.0.0
