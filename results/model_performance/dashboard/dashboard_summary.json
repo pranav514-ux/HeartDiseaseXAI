@@ -1,0 +1,443 @@
+{
+    "title": "Model Performance and Evaluation",
+    "dataset": "dataset1_clean.csv",
+    "test_records": 184,
+    "training_records": 734,
+    "models": [
+        {
+            "Model": "Random Forest",
+            "Accuracy": 0.8913043478260869,
+            "Precision": 0.8796296296296297,
+            "Recall": 0.931372549019608,
+            "F1": 0.9047619047619048,
+            "ROC-AUC": 0.9299378287900526
+        },
+        {
+            "Model": "SVM",
+            "Accuracy": 0.8858695652173914,
+            "Precision": 0.8584070796460177,
+            "Recall": 0.9509803921568628,
+            "F1": 0.9023255813953488,
+            "ROC-AUC": 0.9137972262075562
+        },
+        {
+            "Model": "XGBoost",
+            "Accuracy": 0.8858695652173914,
+            "Precision": 0.900990099009901,
+            "Recall": 0.8921568627450981,
+            "F1": 0.896551724137931,
+            "ROC-AUC": 0.932568149210904
+        },
+        {
+            "Model": "Naive Bayes",
+            "Accuracy": 0.8913043478260869,
+            "Precision": 0.8796296296296297,
+            "Recall": 0.931372549019608,
+            "F1": 0.9047619047619048,
+            "ROC-AUC": 0.928024868483979
+        },
+        {
+            "Model": "Ensemble",
+            "Accuracy": 0.9130434782608696,
+            "Precision": 0.8909090909090909,
+            "Recall": 0.9607843137254902,
+            "F1": 0.9245283018867924,
+            "ROC-AUC": 0.9366331898613104
+        }
+    ],
+    "permutation_feature_importance": [
+        {
+            "Model": "Ensemble",
+            "Feature": "slope",
+            "Importance Mean": 0.0962349433533481,
+            "Importance Std": 0.0174249649227334
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "chol",
+            "Importance Mean": 0.0398427768727372,
+            "Importance Std": 0.0086236356581444
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "oldpeak",
+            "Importance Mean": 0.0341779347830537,
+            "Importance Std": 0.0076970237677599
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "cp",
+            "Importance Mean": 0.0298949235767914,
+            "Importance Std": 0.0086115142319927
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "sex",
+            "Importance Mean": 0.026195492060457,
+            "Importance Std": 0.0072602856676447
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "exang",
+            "Importance Mean": 0.0211013071552872,
+            "Importance Std": 0.0085000566141935
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "fbs",
+            "Importance Mean": 0.018451777383868,
+            "Importance Std": 0.0042144453418688
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "thalach",
+            "Importance Mean": 0.014929624441447,
+            "Importance Std": 0.0063124509359259
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "age",
+            "Importance Mean": 0.014143796975816,
+            "Importance Std": 0.0037283034899158
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "trestbps",
+            "Importance Mean": 0.0052676784861286,
+            "Importance Std": 0.0040527755643565
+        },
+        {
+            "Model": "Ensemble",
+            "Feature": "restecg",
+            "Importance Mean": 0.0011663640823502,
+            "Importance Std": 0.0036851611671486
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "oldpeak",
+            "Importance Mean": 0.0439380715444177,
+            "Importance Std": 0.0118612685006916
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "chol",
+            "Importance Mean": 0.0371447585572526,
+            "Importance Std": 0.0106102424512632
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "slope",
+            "Importance Mean": 0.0311260945296896,
+            "Importance Std": 0.011572129860097
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "exang",
+            "Importance Mean": 0.0285069627348192,
+            "Importance Std": 0.0080055701004196
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "sex",
+            "Importance Mean": 0.0283287899844397,
+            "Importance Std": 0.0105026857549774
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "cp",
+            "Importance Mean": 0.0206032455745181,
+            "Importance Std": 0.0073318717123258
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "fbs",
+            "Importance Mean": 0.0180541633293435,
+            "Importance Std": 0.0098479242962406
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "thalach",
+            "Importance Mean": 0.0063389448006541,
+            "Importance Std": 0.006062954662124
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "age",
+            "Importance Mean": 0.0053331233940758,
+            "Importance Std": 0.0046009431502646
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "trestbps",
+            "Importance Mean": -0.0004500879310858,
+            "Importance Std": 0.0030175508605621
+        },
+        {
+            "Model": "Naive Bayes",
+            "Feature": "restecg",
+            "Importance Mean": -0.0020638133796028,
+            "Importance Std": 0.0050079447524646
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "slope",
+            "Importance Mean": 0.1194662322342191,
+            "Importance Std": 0.0145034603944116
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "chol",
+            "Importance Mean": 0.0356729026122618,
+            "Importance Std": 0.0092920962152942
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "cp",
+            "Importance Mean": 0.0308905141951465,
+            "Importance Std": 0.0097118309806104
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "sex",
+            "Importance Mean": 0.0227719646313307,
+            "Importance Std": 0.006134438884941
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "exang",
+            "Importance Mean": 0.0167380914691119,
+            "Importance Std": 0.0061231312974588
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "oldpeak",
+            "Importance Mean": 0.0157556605332717,
+            "Importance Std": 0.0064936315414379
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "thalach",
+            "Importance Mean": 0.0106618250833368,
+            "Importance Std": 0.0075238663771186
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "age",
+            "Importance Mean": 0.0088016249153689,
+            "Importance Std": 0.0054103630110662
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "fbs",
+            "Importance Mean": 0.006964775890942,
+            "Importance Std": 0.004963356498965
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "trestbps",
+            "Importance Mean": 0.0044784516223778,
+            "Importance Std": 0.0003809610195242
+        },
+        {
+            "Model": "Random Forest",
+            "Feature": "restecg",
+            "Importance Mean": 0.004192298929141,
+            "Importance Std": 0.0020961494645705
+        },
+        {
+            "Model": "SVM",
+            "Feature": "slope",
+            "Importance Mean": 0.0995254234457765,
+            "Importance Std": 0.0151482359252457
+        },
+        {
+            "Model": "SVM",
+            "Feature": "chol",
+            "Importance Mean": 0.0453379837730761,
+            "Importance Std": 0.0109708766123513
+        },
+        {
+            "Model": "SVM",
+            "Feature": "sex",
+            "Importance Mean": 0.0334891307096041,
+            "Importance Std": 0.0099376934790894
+        },
+        {
+            "Model": "SVM",
+            "Feature": "oldpeak",
+            "Importance Mean": 0.0209821566530912,
+            "Importance Std": 0.0064803950995274
+        },
+        {
+            "Model": "SVM",
+            "Feature": "fbs",
+            "Importance Mean": 0.016865926552288,
+            "Importance Std": 0.0071926169353455
+        },
+        {
+            "Model": "SVM",
+            "Feature": "exang",
+            "Importance Mean": 0.0155557415134736,
+            "Importance Std": 0.0112748450361923
+        },
+        {
+            "Model": "SVM",
+            "Feature": "cp",
+            "Importance Mean": 0.0105234430413642,
+            "Importance Std": 0.0077830210462089
+        },
+        {
+            "Model": "SVM",
+            "Feature": "restecg",
+            "Importance Mean": 0.0093559685563771,
+            "Importance Std": 0.0038119080927789
+        },
+        {
+            "Model": "SVM",
+            "Feature": "trestbps",
+            "Importance Mean": 0.0037567129877707,
+            "Importance Std": 0.003699884246969
+        },
+        {
+            "Model": "SVM",
+            "Feature": "age",
+            "Importance Mean": 0.0037269818493044,
+            "Importance Std": 0.0036242751170216
+        },
+        {
+            "Model": "SVM",
+            "Feature": "thalach",
+            "Importance Mean": -0.0005986218776916,
+            "Importance Std": 0.0025596362679876
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "slope",
+            "Importance Mean": 0.120429259747739,
+            "Importance Std": 0.0213573164366584
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "chol",
+            "Importance Mean": 0.0352412747396761,
+            "Importance Std": 0.0068623575476995
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "exang",
+            "Importance Mean": 0.0255588217401469,
+            "Importance Std": 0.0100654101598642
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "sex",
+            "Importance Mean": 0.0223012387900746,
+            "Importance Std": 0.0056170208642596
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "oldpeak",
+            "Importance Mean": 0.0195857883112927,
+            "Importance Std": 0.0080471781602411
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "cp",
+            "Importance Mean": 0.0107626050664487,
+            "Importance Std": 0.0112921058210234
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "thalach",
+            "Importance Mean": 0.0080898232447911,
+            "Importance Std": 0.0102583198993235
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "trestbps",
+            "Importance Mean": 0.0056343208953542,
+            "Importance Std": 0.0056763133768489
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "fbs",
+            "Importance Mean": 0.0023126699938442,
+            "Importance Std": 0.0077343989437248
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "age",
+            "Importance Mean": -0.0008425976129383,
+            "Importance Std": 0.0035034394415254
+        },
+        {
+            "Model": "XGBoost",
+            "Feature": "restecg",
+            "Importance Mean": -0.0016012160993278,
+            "Importance Std": 0.0054799645090115
+        }
+    ],
+    "counterfactual_evaluation": [
+        {
+            "Model": "Random Forest",
+            "Test Cases": 184,
+            "Successful Counterfactuals": 120,
+            "Failed Counterfactuals": 64,
+            "Success Rate (%)": 65.22,
+            "Average Normalized Distance": 0.5167,
+            "Average Changed Features": 5.66
+        },
+        {
+            "Model": "SVM",
+            "Test Cases": 184,
+            "Successful Counterfactuals": 102,
+            "Failed Counterfactuals": 82,
+            "Success Rate (%)": 55.43,
+            "Average Normalized Distance": 0.5402,
+            "Average Changed Features": 5.61
+        },
+        {
+            "Model": "XGBoost",
+            "Test Cases": 184,
+            "Successful Counterfactuals": 122,
+            "Failed Counterfactuals": 62,
+            "Success Rate (%)": 66.3,
+            "Average Normalized Distance": 0.4981,
+            "Average Changed Features": 5.52
+        },
+        {
+            "Model": "Naive Bayes",
+            "Test Cases": 184,
+            "Successful Counterfactuals": 76,
+            "Failed Counterfactuals": 108,
+            "Success Rate (%)": 41.3,
+            "Average Normalized Distance": 0.5583,
+            "Average Changed Features": 5.49
+        },
+        {
+            "Model": "Ensemble",
+            "Test Cases": 184,
+            "Successful Counterfactuals": 105,
+            "Failed Counterfactuals": 79,
+            "Success Rate (%)": 57.07,
+            "Average Normalized Distance": 0.5349,
+            "Average Changed Features": 5.59
+        }
+    ],
+    "explanations": {
+        "accuracy": "Percentage of test predictions classified correctly.",
+        "precision": "Proportion of positive predictions that were correct.",
+        "recall": "Proportion of actual positive cases correctly identified.",
+        "f1": "Harmonic mean of precision and recall.",
+        "roc_auc": "Measures how well a model distinguishes between two classes.",
+        "pfi": "Measures the change in F1 score when a feature is shuffled. A larger positive decrease indicates greater model reliance.",
+        "counterfactual": "Searches among the 30 nearest real training records for one that produces the opposite model prediction."
+    },
+    "evaluation_notes": [
+        "All five prediction systems were evaluated on the same 184 test records.",
+        "The ensemble averages positive-class probabilities from the four individual models.",
+        "Counterfactual success rate is specific to the 30-neighbor search procedure.",
+        "Counterfactual alternatives are not clinical recommendations.",
+        "Results should be interpreted in the context of the dataset and test split."
+    ]
+}

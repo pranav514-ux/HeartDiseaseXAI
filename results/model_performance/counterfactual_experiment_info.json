@@ -1,0 +1,18 @@
+{
+    "dataset": "dataset1_clean.csv",
+    "random_state": 42,
+    "test_size": 0.2,
+    "training_records": 734,
+    "testing_records": 184,
+    "models_evaluated": [
+        "Random Forest",
+        "SVM",
+        "Naive Bayes",
+        "XGBoost",
+        "Ensemble"
+    ],
+    "distance_method": "MinMax-scaled Euclidean distance",
+    "candidate_pool": "Training records only",
+    "maximum_nearest_candidates_searched": 30,
+    "counterfactual_definition": "A real training record among the nearest candidates whose model prediction is opposite to the test record's original prediction."
+}

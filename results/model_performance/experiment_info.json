@@ -1,0 +1,18 @@
+{
+    "dataset": "Dataset 1 - 11 features",
+    "training_samples": 734,
+    "testing_samples": 184,
+    "test_size": 0.2,
+    "random_state": 42,
+    "pfi_repeats": 10,
+    "pfi_metric": "F1 Score",
+    "ensemble_method": "Soft Voting - Average Probability",
+    "decision_threshold": 0.5,
+    "models": [
+        "Random Forest",
+        "SVM",
+        "XGBoost",
+        "Naive Bayes",
+        "Ensemble"
+    ]
+}

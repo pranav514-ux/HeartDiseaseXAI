@@ -1,0 +1,6 @@
+Model,Test Cases,Successful Counterfactuals,Failed Counterfactuals,Success Rate (%),Average Normalized Distance,Average Changed Features
+Random Forest,184,120,64,65.22,0.5167,5.66
+SVM,184,102,82,55.43,0.5402,5.61
+Naive Bayes,184,76,108,41.3,0.5583,5.49
+XGBoost,184,122,62,66.3,0.4981,5.52
+Ensemble,184,105,79,57.07,0.5349,5.59

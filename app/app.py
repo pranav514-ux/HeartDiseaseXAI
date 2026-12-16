@@ -10,7 +10,7 @@ from sklearn.preprocessing import MinMaxScaler
 
 from flask import (
     Flask, render_template, request, send_from_directory,
-    redirect, url_for, session
+    redirect, url_for, session, abort
 )
 
 
@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_DIR = ROOT / "models" / "final_ensemble"
 XAI_DIR = ROOT / "results" / "xai"
 DATA_PATH = ROOT / "data" / "processed" / "dataset1_clean.csv"
+
+MODEL_EVALUATION_DIR = ROOT / "results" / "model_performance"
+EVALUATION_DASHBOARD_DIR = MODEL_EVALUATION_DIR / "dashboard"
 
 FEATURES = [
     "age", "sex", "cp", "trestbps", "chol", "fbs",
@@ -133,6 +136,28 @@ def load_table(filename, top_n=None, importance=False):
             "columns": ["Error"],
             "rows": [{"Error": str(exc)}]
         }
+
+
+# =========================================================
+# LOAD MODEL EVALUATION CSV FILES
+# =========================================================
+
+def load_evaluation_csv(filename):
+
+    path = MODEL_EVALUATION_DIR / filename
+
+    if not path.is_file():
+        return []
+
+    try:
+        df = pd.read_csv(path)
+        df = df.replace({np.nan: None})
+
+        return df.to_dict(orient="records")
+
+    except Exception as exc:
+        print(f"Could not load {filename}: {exc}")
+        return []
 
 
 # =========================================================
@@ -296,8 +321,9 @@ def predict():
                 ensemble_prediction
             )
 
-            # Patient-specific ensemble SHAP when SHAP is available
+            # Patient-specific ensemble SHAP
             if SHAP_EXPLAINER is not None:
+
                 shap_explanation = SHAP_EXPLAINER(
                     input_df,
                     max_evals=69
@@ -312,20 +338,26 @@ def predict():
                         shap_explanation.base_values
                     ).reshape(-1)[0]
                 )
+
             else:
+
                 base_value = float(
                     ensemble_probability_for_shap(SHAP_BACKGROUND)
                     .mean()
                 )
+
                 baseline = input_df.copy()
                 shap_values = []
 
                 for feature in FEATURES:
+
                     perturbed = baseline.copy()
                     perturbed[feature] = SHAP_BACKGROUND[feature].mean()
+
                     perturbed_probability = float(
                         ensemble_probability_for_shap(perturbed)[0]
                     )
+
                     shap_values.append(
                         perturbed_probability - ensemble_probability
                     )
@@ -443,7 +475,6 @@ def risk_assessment():
     if not result:
         return redirect(url_for("predict"))
 
-    # Feature names and patient-friendly descriptions
     feature_details = {
 
         "age": {
@@ -549,7 +580,6 @@ def risk_assessment():
 
     patient = result["patient"]
 
-    # Convert encoded values into understandable labels
     patient_values = {
 
         "age": f'{patient["age"]} years',
@@ -607,7 +637,6 @@ def risk_assessment():
     increasing_factors = []
     decreasing_factors = []
 
-    # Prepare patient-specific SHAP explanations
     for item in result["shap_features"]:
 
         factor = dict(item)
@@ -623,11 +652,7 @@ def risk_assessment():
             }
         )
 
-        # IMPORTANT:
-        # The HTML template uses feature_name.
         factor["feature_name"] = details["name"]
-
-        # Keep display_name available as well.
         factor["display_name"] = details["name"]
 
         factor["patient_value"] = patient_values.get(
@@ -643,14 +668,11 @@ def risk_assessment():
         )
 
         if item["contribution"] > 0:
-
             increasing_factors.append(factor)
 
         elif item["contribution"] < 0:
-
             decreasing_factors.append(factor)
 
-    # Count individual model class predictions
     higher_count = sum(
         1
         for model in result["models"].values()
@@ -661,7 +683,6 @@ def risk_assessment():
         len(result["models"]) - higher_count
     )
 
-    # Model agreement description
     if higher_count == len(result["models"]):
 
         model_agreement = (
@@ -692,14 +713,12 @@ def risk_assessment():
             "The models are evenly divided"
         )
 
-    # Overall model assessment
     assessment = (
         "Higher Risk Indicated"
         if result["prediction"] == 1
         else "Lower Risk Indicated"
     )
 
-    # Patient-friendly summary
     summary = (
         f"The ensemble model estimates a "
         f"{result['probability']}% probability of the positive class. "
@@ -733,141 +752,86 @@ def risk_assessment():
 
 
 # =========================================================
-# GENERAL EXPERIMENT EXPLAINABILITY DASHBOARD
+# MODEL PERFORMANCE & EVALUATION PAGE
 # =========================================================
 
 @app.route("/explainability")
+@app.route("/model-performance")
 def explainability():
 
-    pfi_results = [
-
-        {
-            "title": "SVM — Permutation Feature Importance",
-            "model": "SVM",
-            "dataset": "Dataset 1",
-            "table": load_table(
-                "dataset1_svm_permutation_importance.csv",
-                top_n=8,
-                importance=True
-            )
-        },
-
-        {
-            "title": "Tuned XGBoost — Permutation Feature Importance",
-            "model": "Tuned XGBoost",
-            "dataset": "Dataset 1",
-            "table": load_table(
-                "dataset1_xgboost_tuned_pfi.csv",
-                top_n=8,
-                importance=True
-            )
-        },
-
-        {
-            "title": "Extra Trees — Permutation Feature Importance",
-            "model": "Extra Trees",
-            "dataset": "Deduplicated Dataset 1",
-            "table": load_table(
-                "dataset1_deduplicated_extra_trees_pfi.csv",
-                top_n=8,
-                importance=True
-            )
-        }
-    ]
-
-    shap_table = load_table(
-        "shap/shap_importance.csv",
-        top_n=10
+    performance_results = load_evaluation_csv(
+        "model_performance.csv"
     )
 
-    counterfactual_results = [
+    pfi_results = load_evaluation_csv(
+        "permutation_feature_importance.csv"
+    )
 
+    counterfactual_results = load_evaluation_csv(
+        "counterfactual_summary.csv"
+    )
+
+    experiment_info = {}
+
+    info_path = MODEL_EVALUATION_DIR / "experiment_info.json"
+
+    if info_path.is_file():
+
+        try:
+            import json
+
+            with open(info_path, "r", encoding="utf-8") as file:
+                experiment_info = json.load(file)
+
+        except Exception as exc:
+            print("Could not load experiment information:", exc)
+
+    dashboard_images = [
         {
-            "title": "SVM Counterfactual Evaluation",
-            "model": "SVM",
-            "table": load_table(
-                "dataset1_counterfactual_evaluation_summary.csv"
-            )
+            "title": "Model Performance Comparison",
+            "file": "model_performance_comparison.png"
         },
-
         {
-            "title": "Extra Trees Counterfactual Evaluation",
-            "model": "Extra Trees",
-            "table": load_table(
-                "dataset1_deduplicated_extra_trees_counterfactual_summary.csv"
-            )
-        }
-    ]
-
-    image_files = [
-
-        {
-            "title": "SVM — Permutation Feature Importance",
-            "file": "dataset1_svm_permutation_importance.png",
-            "model": "SVM"
+            "title": "Ensemble Permutation Feature Importance",
+            "file": "ensemble_pfi.png"
         },
-
         {
-            "title": "Tuned XGBoost — Permutation Feature Importance",
-            "file": "dataset1_xgboost_tuned_pfi.png",
-            "model": "Tuned XGBoost"
+            "title": "Permutation Feature Importance Across Models",
+            "file": "pfi_model_comparison.png"
         },
-
         {
-            "title": "Extra Trees — Permutation Feature Importance",
-            "file": "dataset1_deduplicated_extra_trees_pfi.png",
-            "model": "Extra Trees"
+            "title": "Counterfactual Success Rate",
+            "file": "counterfactual_success_rate.png"
         },
-
         {
-            "title": "SHAP Feature Importance",
-            "file": "shap/shap_feature_importance.png",
-            "model": "Tuned XGBoost"
-        },
-
-        {
-            "title": "SHAP Summary Plot",
-            "file": "shap/shap_summary.png",
-            "model": "Tuned XGBoost"
-        },
-
-
-        {
-            "title": "Counterfactual Evaluation",
-            "file": "dataset1_counterfactual_success_rate.png",
-            "model": "Experiment evaluation"
-        },
-
-        {
-            "title": "XGBoost Counterfactual Evaluation",
-            "file": "dataset1_xgboost_counterfactual_success_rate.png",
-            "model": "XGBoost"
+            "title": "Average Counterfactual Distance",
+            "file": "counterfactual_distance.png"
         }
     ]
 
     available_images = [
-
-        item for item in image_files
-
-        if (XAI_DIR / item["file"]).is_file()
+        item for item in dashboard_images
+        if (EVALUATION_DASHBOARD_DIR / item["file"]).is_file()
     ]
 
     return render_template(
 
-        "explainability.html",
+        "model_evaluation.html",
+
+        performance_results=performance_results,
 
         pfi_results=pfi_results,
 
-        shap_table=shap_table,
-
         counterfactual_results=counterfactual_results,
+
+        experiment_info=experiment_info,
 
         images=available_images
     )
 
 
 # =========================================================
-# SERVE EXPLAINABILITY IMAGES
+# SERVE OLD XAI IMAGES
 # =========================================================
 
 @app.route("/xai-image/<path:filename>")
@@ -875,6 +839,32 @@ def xai_image(filename):
 
     return send_from_directory(
         XAI_DIR,
+        filename
+    )
+
+
+# =========================================================
+# SERVE MODEL EVALUATION CHARTS
+# =========================================================
+
+@app.route("/evaluation-image/<path:filename>")
+def evaluation_image(filename):
+
+    requested_file = (EVALUATION_DASHBOARD_DIR / filename).resolve()
+
+    # Prevent access outside the dashboard image directory
+    try:
+        requested_file.relative_to(
+            EVALUATION_DASHBOARD_DIR.resolve()
+        )
+    except ValueError:
+        abort(404)
+
+    if not requested_file.is_file():
+        abort(404)
+
+    return send_from_directory(
+        EVALUATION_DASHBOARD_DIR,
         filename
     )
 

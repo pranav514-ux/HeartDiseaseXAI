@@ -10,7 +10,6 @@
           href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        /* HOMEPAGE ONLY */
         .home-page {
             overflow-x: hidden;
         }
@@ -94,7 +93,6 @@
             box-shadow: 0 9px 22px rgba(18, 168, 157, 0.27);
         }
 
-        /* MEDICAL HEART VISUAL */
         .hero-art {
             min-height: 340px;
             position: relative;
@@ -182,7 +180,6 @@
             right: 15%;
         }
 
-        /* FEATURE CARDS */
         .home-page .feature-strip {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -234,7 +231,6 @@
             line-height: 1.5;
         }
 
-        /* HOW IT WORKS */
         .home-page .how-section {
             padding: 55px 5% 65px;
             background: #ffffff;
@@ -313,7 +309,6 @@
             margin: 0;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 850px) {
             .home-page .hero-home {
                 grid-template-columns: 1fr;
@@ -382,15 +377,14 @@
     </a>
 
     <nav class="main-nav">
-        <a class="active" href="/">Home</a>
-        <a href="/predict">Predict</a>
-        <a href="/explainability">Explainability</a>
-        <a href="#about">About</a>
+        <a class="active" href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('predict') }}">New Prediction</a>
+        <a href="{{ url_for('prediction') }}">Prediction</a>
+        <a href="{{ url_for('risk_assessment') }}">Risk Assessment</a>
+        <a href="{{ url_for('explainability') }}">Performance & Explainability</a>
     </nav>
 </header>
 
-
-<!-- HERO SECTION -->
 <main>
 
 <section class="hero-home">
@@ -411,14 +405,12 @@
             with clear and understandable explanations.
         </p>
 
-        <a href="/predict" class="home-start-button">
+        <a href="{{ url_for('predict') }}" class="home-start-button">
             Start Prediction <span>→</span>
         </a>
 
     </div>
 
-
-    <!-- MEDICAL HEART ILLUSTRATION -->
     <div class="hero-art">
 
         <div class="heart-glow"></div>
@@ -470,85 +462,45 @@
                 </filter>
             </defs>
 
-            <!-- Soft shadow -->
-            <path d="M150 285
-                     C120 255 45 195 48 125
-                     C50 80 95 57 130 83
-                     C145 94 150 108 153 118
-                     C170 70 225 65 251 102
-                     C285 151 225 238 150 285Z"
-                  fill="#081f36"
-                  opacity=".35"
+            <path d="M150 285 C120 255 45 195 48 125 C50 80 95 57 130 83 C145 94 150 108 153 118 C170 70 225 65 251 102 C285 151 225 238 150 285Z"
+                  fill="#081f36" opacity=".35"
                   filter="url(#heartShadow)"
                   transform="translate(5 8)"/>
 
-            <!-- Main heart -->
-            <path d="M150 282
-                     C115 248 48 198 47 132
-                     C46 91 76 65 111 73
-                     C132 77 145 94 153 113
-                     C169 76 210 62 242 91
-                     C292 136 245 220 150 282Z"
+            <path d="M150 282 C115 248 48 198 47 132 C46 91 76 65 111 73 C132 77 145 94 153 113 C169 76 210 62 242 91 C292 136 245 220 150 282Z"
                   fill="url(#heartBody)"
                   stroke="#ffb0b8"
                   stroke-width="3"/>
 
-            <!-- Upper heart chambers -->
-            <path d="M78 125
-                     C82 93 112 84 135 110
-                     C147 126 146 147 134 161
-                     C115 170 88 158 78 125Z"
-                  fill="#ffb0b6"
-                  opacity=".65"/>
+            <path d="M78 125 C82 93 112 84 135 110 C147 126 146 147 134 161 C115 170 88 158 78 125Z"
+                  fill="#ffb0b6" opacity=".65"/>
 
-            <path d="M164 116
-                     C185 79 226 85 237 117
-                     C246 146 222 166 188 163
-                     C168 153 155 136 164 116Z"
-                  fill="#b92750"
-                  opacity=".7"/>
+            <path d="M164 116 C185 79 226 85 237 117 C246 146 222 166 188 163 C168 153 155 136 164 116Z"
+                  fill="#b92750" opacity=".7"/>
 
-            <!-- Main artery -->
-            <path d="M146 111
-                     C130 75 130 39 145 19
-                     C153 7 170 12 171 26
-                     L170 89
-                     C168 105 163 116 158 128Z"
+            <path d="M146 111 C130 75 130 39 145 19 C153 7 170 12 171 26 L170 89 C168 105 163 116 158 128Z"
                   fill="url(#vessel)"
                   stroke="#ffb5bd"
                   stroke-width="3"/>
 
-            <!-- Aorta -->
-            <path d="M163 54
-                     C162 20 183 7 202 14
-                     C219 20 218 42 209 53
-                     L194 73"
+            <path d="M163 54 C162 20 183 7 202 14 C219 20 218 42 209 53 L194 73"
                   fill="none"
                   stroke="#f47d91"
                   stroke-width="17"
                   stroke-linecap="round"/>
 
-            <!-- Blue vessel -->
-            <path d="M132 105
-                     C105 71 94 44 103 24
-                     C111 7 129 13 133 30
-                     L147 91"
+            <path d="M132 105 C105 71 94 44 103 24 C111 7 129 13 133 30 L147 91"
                   fill="none"
                   stroke="url(#blueVessel)"
                   stroke-width="18"
                   stroke-linecap="round"/>
 
-            <!-- Side vessel -->
-            <path d="M175 83
-                     C211 57 241 57 253 75
-                     C262 89 246 103 232 100
-                     L185 117"
+            <path d="M175 83 C211 57 241 57 253 75 C262 89 246 103 232 100 L185 117"
                   fill="none"
                   stroke="url(#vessel)"
                   stroke-width="15"
                   stroke-linecap="round"/>
 
-            <!-- Heart surface details -->
             <path d="M145 130 C125 158 123 190 145 225"
                   fill="none"
                   stroke="#ffbdc2"
@@ -590,8 +542,6 @@
 
 </section>
 
-
-<!-- FEATURE STRIP -->
 <section class="feature-strip">
 
     <div class="feature-card">
@@ -620,8 +570,6 @@
 
 </section>
 
-
-<!-- HOW IT WORKS -->
 <section class="how-section" id="about">
 
     <div class="how-heading">
@@ -634,13 +582,10 @@
 
     </div>
 
-
     <div class="steps-container">
 
         <div class="step-card">
-
             <div class="step-number">01</div>
-
             <div class="step-content">
                 <h3>Enter Information</h3>
                 <p>
@@ -648,14 +593,10 @@
                     and clinical details.
                 </p>
             </div>
-
         </div>
 
-
         <div class="step-card">
-
             <div class="step-number">02</div>
-
             <div class="step-content">
                 <h3>Generate Prediction</h3>
                 <p>
@@ -663,14 +604,10 @@
                     contribute to the ensemble result.
                 </p>
             </div>
-
         </div>
 
-
         <div class="step-card">
-
             <div class="step-number">03</div>
-
             <div class="step-content">
                 <h3>Explore Explanations</h3>
                 <p>
@@ -678,7 +615,6 @@
                     and counterfactual explanations.
                 </p>
             </div>
-
         </div>
 
     </div>
@@ -687,8 +623,6 @@
 
 </main>
 
-
-<!-- FOOTER -->
 <footer class="site-footer">
 
     <div class="footer-brand">
@@ -702,13 +636,17 @@
     </div>
 
     <nav class="footer-nav">
-        <a href="/">Home</a>
-        <a href="/predict">Predict</a>
-        <a href="/explainability">Explainability</a>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('predict') }}">New Prediction</a>
+        <a href="{{ url_for('prediction') }}">Prediction</a>
+        <a href="{{ url_for('risk_assessment') }}">Risk Assessment</a>
+        <a href="{{ url_for('explainability') }}">Performance & Explainability</a>
         <a href="#about">About</a>
     </nav>
 
 </footer>
+
 <script src="{{ url_for('static', filename='js/auto-hide-nav.js') }}"></script>
+
 </body>
 </html>

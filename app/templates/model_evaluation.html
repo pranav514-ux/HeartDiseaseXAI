@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance & Explainability | HeartInsight</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .evaluation-container {
+            width: min(1250px, 92%);
+            margin: 38px auto 55px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0 0 9px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            max-width: 850px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .evaluation-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .evaluation-section h2 {
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 22px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .overview-card {
+            background: #f3f8fa;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .overview-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .overview-card strong {
+            display: block;
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .info-box {
+            background: #eef8f7;
+            border-left: 4px solid var(--teal);
+            border-radius: 9px;
+            padding: 16px 18px;
+            margin-top: 20px;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .evaluation-section table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            background: white;
+        }
+
+        .evaluation-section th,
+        .evaluation-section td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .evaluation-section th {
+            background: #edf5f6;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .evaluation-section tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .evaluation-section tbody tr:hover {
+            background: #f5faf9;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px;
+            box-shadow: 0 5px 18px rgba(22, 49, 72, 0.04);
+        }
+
+        .chart-card h3 {
+            color: var(--navy);
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 13px;
+        }
+
+        .chart-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 7px;
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .method-card {
+            background: #f7fafb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 19px;
+        }
+
+        .method-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .method-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .empty-message {
+            padding: 17px;
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .evaluation-footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 22px 15px 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .chart-grid,
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card.full-width {
+                grid-column: auto;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .evaluation-section {
+                padding: 19px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="app-page">
+
+<header class="topbar">
+
+    <a class="brand" href="/">
+        <span class="brand-mark">♥</span> HeartInsight
+    </a>
+
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('predict') }}">New Prediction</a>
+        <a href="{{ url_for('prediction') }}">Prediction</a>
+        <a href="{{ url_for('risk_assessment') }}">Risk Assessment</a>
+        <a class="active" href="{{ url_for('explainability') }}">Performance & Explainability</a>
+    </nav>
+
+</header>
+
+<main class="evaluation-container">
+
+    <div class="page-heading">
+        <h1>Performance & Explainability Evaluation</h1>
+
+        <p>
+            Explore the performance of the four individual machine
+            learning models and their soft-voting ensemble. This page
+            presents experimental evaluation, feature importance,
+            and counterfactual analysis to provide insight into
+            model performance and decision behaviour.
+        </p>
+    </div>
+
+    <section class="evaluation-section">
+
+        <h2>Evaluation Overview</h2>
+
+        <p class="section-description">
+            Summary of the dataset and evaluation setup used in the experiments.
+        </p>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <span>Total Dataset Records</span>
+                <strong>{{ experiment_info.get('total_records', 918) }}</strong>
+            </div>
+
+            <div class="overview-card">
+                <span>Training Records</span>
+                <strong>{{ experiment_info.get('train_records', 734) }}</strong>
+            </div>
+
+            <div class="overview-card">
+                <span>Testing Records</span>
+                <strong>{{ experiment_info.get('test_records', 184) }}</strong>
+            </div>
+
+            <div class="overview-card">
+                <span>Prediction Systems</span>
+                <strong>5</strong>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+            The evaluation compares Random Forest, SVM, XGBoost,
+            Naive Bayes, and the four-model soft-voting ensemble.
+            The ensemble combines the predicted probabilities of
+            the four individual models.
+        </div>
+
+    </section>
+
+    <section class="evaluation-section">
+
+        <h2>Model Performance Comparison</h2>
+
+        <p class="section-description">
+            Comparison using Accuracy, Precision, Recall, F1 Score,
+            and ROC-AUC.
+        </p>
+
+        {% if performance_results %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in performance_results[0].keys() %}
+                        <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in performance_results %}
+                    <tr>
+                        {% for key, value in row.items() %}
+                        <td>
+                            {% if key in ['Accuracy', 'Precision', 'Recall', 'F1 Score', 'ROC AUC', 'F1', 'ROC-AUC'] and value is number %}
+                                {{ "%.4f"|format(value) }}
+                            {% else %}
+                                {{ value }}
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            Model performance results could not be loaded.
+            Check whether model_performance.csv exists in
+            results/model_performance.
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <section class="evaluation-section">
+
+        <h2>Visual Performance Analysis</h2>
+
+        <p class="section-description">
+            Visual comparison of the evaluation metrics across all five systems.
+        </p>
+
+        {% set performance_chart = namespace(found=false) %}
+
+        <div class="chart-grid">
+            {% for item in images %}
+                {% if item.file == 'model_performance_comparison.png' %}
+                    {% set performance_chart.found = true %}
+
+                    <div class="chart-card full-width">
+                        <h3>{{ item.title }}</h3>
+                        <img
+                            src="{{ url_for('evaluation_image', filename=item.file) }}"
+                            alt="{{ item.title }}"
+                        >
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if not performance_chart.found %}
+        <div class="empty-message">
+            Performance chart is not available.
+        </div>
+        {% endif %}
+
+    </section>
+
+    <section class="evaluation-section">
+
+        <h2>Feature Importance Analysis</h2>
+
+        <p class="section-description">
+            Permutation Feature Importance (PFI) measures how much
+            model performance changes when an input feature is shuffled.
+            Larger positive values indicate greater model reliance
+            on that feature under this evaluation setup.
+        </p>
+
+        {% if pfi_results %}
+
+        {% set feature_labels = {
+            'age': 'Age',
+            'sex': 'Sex',
+            'cp': 'Chest Pain Type',
+            'trestbps': 'Resting Blood Pressure',
+            'chol': 'Cholesterol Level',
+            'fbs': 'Fasting Blood Sugar',
+            'restecg': 'Resting ECG Results',
+            'thalach': 'Maximum Heart Rate',
+            'exang': 'Exercise-Induced Angina',
+            'oldpeak': 'ST Depression',
+            'slope': 'ST Segment Slope'
+        } %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in pfi_results[0].keys() %}
+                            {% if key != 'Feature Label' %}
+                                <th>
+                                    {% if key == 'Feature' %}
+                                        Patient Feature
+                                    {% elif key == 'Importance Mean' %}
+                                        Mean F1 Importance
+                                    {% elif key == 'Importance Std' %}
+                                        Importance Standard Deviation
+                                    {% else %}
+                                        {{ key }}
+                                    {% endif %}
+                                </th>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in pfi_results %}
+                    <tr>
+                        {% for key, value in row.items() %}
+                            {% if key != 'Feature Label' %}
+                            <td>
+                                {% if key == 'Feature' %}
+                                    {{ feature_labels.get(value, value) }}
+                                {% elif value is number %}
+                                    {{ "%.5f"|format(value) }}
+                                {% else %}
+                                    {{ value }}
+                                {% endif %}
+                            </td>
+                            {% endif %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            Permutation feature importance results could not be loaded.
+        </div>
+
+        {% endif %}
+
+        <div class="chart-grid">
+            {% for item in images %}
+                {% if item.file == 'ensemble_pfi.png' or item.file == 'pfi_model_comparison.png' %}
+                <div class="chart-card">
+                    <h3>{{ item.title }}</h3>
+                    <img
+                        src="{{ url_for('evaluation_image', filename=item.file) }}"
+                        alt="{{ item.title }}"
+                    >
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="info-box">
+            A larger positive importance value indicates that shuffling
+            the feature caused a greater decrease in F1 Score. Negative
+            values can occur and should not automatically be interpreted
+            as evidence that a feature is harmful or unimportant.
+        </div>
+
+    </section>
+
+    <section class="evaluation-section">
+
+        <h2>Counterfactual Evaluation</h2>
+
+        <p class="section-description">
+            This experiment evaluates how often the counterfactual
+            search finds a nearby real training record that receives
+            the opposite prediction from the original test record.
+        </p>
+
+        {% if counterfactual_results %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in counterfactual_results[0].keys() %}
+                        <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in counterfactual_results %}
+                    <tr>
+                        {% for key, value in row.items() %}
+                        <td>
+                            {% if key == 'Success Rate (%)' and value is number %}
+                                {{ "%.2f"|format(value) }}%
+                            {% elif key == 'Average Normalized Distance' and value is number %}
+                                {{ "%.4f"|format(value) }}
+                            {% elif value is number %}
+                                {{ "%.2f"|format(value) }}
+                            {% else %}
+                                {{ value }}
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            Counterfactual evaluation results could not be loaded.
+        </div>
+
+        {% endif %}
+
+        <div class="chart-grid">
+            {% for item in images %}
+                {% if item.file == 'counterfactual_success_rate.png' or item.file == 'counterfactual_distance.png' %}
+                <div class="chart-card">
+                    <h3>{{ item.title }}</h3>
+                    <img
+                        src="{{ url_for('evaluation_image', filename=item.file) }}"
+                        alt="{{ item.title }}"
+                    >
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="info-box">
+            Counterfactual success rate reflects the success of the
+            specified nearest-candidate search procedure. It is not
+            model accuracy or clinical reliability. The reported
+            normalized distance is an approximate numerical distance
+            across the encoded input features, not a measure of medical
+            similarity or an actionable treatment recommendation.
+        </div>
+
+    </section>
+
+    <section class="evaluation-section">
+
+        <h2>Evaluation Methodology</h2>
+
+        <p class="section-description">
+            Understanding the metrics and experimental methods used
+            in this evaluation.
+        </p>
+
+        <div class="method-grid">
+
+            <div class="method-card">
+                <h3>Accuracy</h3>
+                <p>
+                    Measures the proportion of all test predictions
+                    that were classified correctly.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>Precision</h3>
+                <p>
+                    Measures the proportion of positive predictions
+                    that were actually positive in the test data.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>Recall</h3>
+                <p>
+                    Measures the proportion of actual positive cases
+                    correctly identified by the model.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>F1 Score</h3>
+                <p>
+                    The harmonic mean of precision and recall.
+                    It balances both measures into a single score.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>ROC-AUC</h3>
+                <p>
+                    Measures how well the model distinguishes between
+                    the two classes across different classification
+                    thresholds.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>Permutation Feature Importance</h3>
+                <p>
+                    Estimates feature importance by measuring the
+                    decrease in F1 Score after randomly shuffling
+                    an individual feature.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>Counterfactual Success Rate</h3>
+                <p>
+                    Measures the percentage of test cases for which
+                    the nearest-candidate search found a record
+                    receiving the opposite model prediction.
+                </p>
+            </div>
+
+            <div class="method-card">
+                <h3>Soft-Voting Ensemble</h3>
+                <p>
+                    Combines the positive-class probabilities of
+                    Random Forest, SVM, XGBoost, and Naive Bayes
+                    by calculating their arithmetic mean.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+            These results describe machine-learning experiments
+            performed on the selected dataset. They should not be
+            interpreted as a clinical diagnosis or a substitute
+            for professional medical evaluation.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="evaluation-footer">
+    HeartInsight — Explainable Machine Learning-Based
+    Heart Disease Prediction and Risk Assessment System
+</footer>
+
+<script src="{{ url_for('static', filename='js/auto-hide-nav.js') }}"></script>
+
+</body>
+</html>
